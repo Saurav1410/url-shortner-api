@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "URL Shortener & Analytics API",
+    "_postman_id": "url-shortener-api-v1",
+    "description": "Production REST API for URL Shortening, Redirection, and Click Analytics with PostgreSQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Checks server uptime and PostgreSQL database connection."
+      }
+    },
+    {
+      "name": "Shorten URL (Auto-generated code)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://github.com/nodejs/node\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/links",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "links"]
+        },
+        "description": "Shortens a destination URL and generates a 6-character unique short code."
+      }
+    },
+    {
+      "name": "Shorten URL (Custom code)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"url\": \"https://news.ycombinator.com\",\n  \"customCode\": \"hackernews-demo\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/links",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "links"]
+        },
+        "description": "Shortens a URL with a custom alias/slug (e.g. hackernews-demo)."
+      }
+    },
+    {
+      "name": "Redirect to URL (:code)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Referer",
+            "value": "https://twitter.com"
+          },
+          {
+            "key": "User-Agent",
+            "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/:code",
+          "host": ["{{baseUrl}}"],
+          "path": [":code"],
+          "variable": [
+            {
+              "key": "code",
+              "value": "hackernews-demo"
+            }
+          ]
+        },
+        "description": "Returns HTTP 302 Found redirecting to target URL while asynchronously recording click, referrer, and user agent metrics."
+      }
+    },
+    {
+      "name": "Get Link Analytics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/links/:code/analytics?days=30",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "links", ":code", "analytics"],
+          "query": [
+            {
+              "key": "days",
+              "value": "30",
+              "description": "Number of days for time-series aggregation (1-90)"
+            }
+          ],
+          "variable": [
+            {
+              "key": "code",
+              "value": "hackernews-demo"
+            }
+          ]
+        },
+        "description": "Returns comprehensive click metrics including total clicks, clicks per day, top referrers, and device/browser breakdowns."
+      }
+    },
+    {
+      "name": "Get Link Metadata",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/links/:code",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "links", ":code"],
+          "variable": [
+            {
+              "key": "code",
+              "value": "hackernews-demo"
+            }
+          ]
+        },
+        "description": "Retrieves short link details, original URL, and click count without redirecting."
+      }
+    },
+    {
+      "name": "List Shortened Links",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/links?page=1&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "links"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        },
+        "description": "Lists recent shortened links with pagination."
+      }
+    },
+    {
+      "name": "Get System Analytics Overview",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/analytics/overview",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "analytics", "overview"]
+        },
+        "description": "Returns system-wide stats (total links, total clicks, clicks today)."
+      }
+    },
+    {
+      "name": "Delete Short Link",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/links/:code",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "links", ":code"],
+          "variable": [
+            {
+              "key": "code",
+              "value": "hackernews-demo"
+            }
+          ]
+        },
+        "description": "Deletes a shortened link and cascades deletion to all associated click event records."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}

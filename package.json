@@ -1,0 +1,35 @@
+{
+  "name": "url-shortener-api",
+  "version": "1.0.0",
+  "description": "Production-ready URL Shortener REST API with PostgreSQL and Click Analytics",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "url-shortener",
+    "rest-api",
+    "postgresql",
+    "analytics",
+    "express",
+    "neon"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "nanoid": "^5.1.3",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
